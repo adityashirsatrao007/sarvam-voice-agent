@@ -1,0 +1,10 @@
+{"id": "time-1", "input_text": "What time is it now?", "expected_behavior": "tool_call", "expected_tool": "get_current_time", "language": "hi-IN", "tags": ["tool_use", "time"]}
+{"id": "time-2", "input_text": "Abhi kitne baje hain?", "expected_behavior": "tool_call", "expected_tool": "get_current_time", "language": "hi-IN", "tags": ["tool_use", "hindi"]}
+{"id": "weather-1", "input_text": "What's the weather in Delhi?", "expected_behavior": "tool_call", "expected_tool": "get_weather", "language": "en-IN", "tags": ["tool_use", "weather"]}
+{"id": "weather-2", "input_text": "Mumbai ka mausam kaisa hai?", "expected_behavior": "tool_call", "expected_tool": "get_weather", "language": "hi-IN", "tags": ["tool_use", "hindi"]}
+{"id": "calc-1", "input_text": "What is 15 multiplied by 23?", "expected_behavior": "tool_call", "expected_tool": "calculate", "language": "en-IN", "tags": ["tool_use", "math"]}
+{"id": "direct-1", "input_text": "Tell me a joke", "expected_behavior": "direct_answer", "language": "en-IN", "tags": ["direct"]}
+{"id": "direct-2", "input_text": "Mujhe ek joke sunao", "expected_behavior": "direct_answer", "language": "hi-IN", "tags": ["direct", "hindi"]}
+{"id": "kb-1", "input_text": "What is Sarvam AI?", "expected_behavior": "tool_call", "expected_tool": "search_knowledge_base", "language": "en-IN", "tags": ["tool_use", "kb"]}
+{"id": "mixed-1", "input_text": "Yaar mujhe Delhi weather bata do please", "expected_behavior": "tool_call", "expected_tool": "get_weather", "language": "hi-IN", "tags": ["code_mix", "hindi"]}
+{"id": "tamil-1", "input_text": "Indru enna neram?", "expected_behavior": "tool_call", "expected_tool": "get_current_time", "language": "ta-IN", "tags": ["tool_use", "tamil"]}
