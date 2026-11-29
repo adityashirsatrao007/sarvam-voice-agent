@@ -19,7 +19,7 @@ class STTResult:
 class SpeechToText:
 
     def __init__(self, client: SarvamAI | None = None) -> None:
-        self._client = client or SarvamAI(api_subscription_key=settings.api_key)
+        self._client = client or SarvamAI(api_subscription_key=settings.require_api_key())
         self._model = settings.stt_model
 
     def _convert_sync(self, audio_bytes: bytes, kwargs: dict) -> STTResult:

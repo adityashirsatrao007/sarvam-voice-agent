@@ -1,11 +1,10 @@
-from pydantic import Field
 from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
     model_config = {"env_prefix": "SARVAM_", "env_file": ".env"}
 
-    api_key: str = Field(..., min_length=1)
+    api_key: str = ""
 
     stt_model: str = "saaras:v3"
     llm_model: str = "sarvam-105b"
@@ -29,6 +28,19 @@ class Settings(BaseSettings):
 
     def has_auth(self) -> bool:
         return bool(self.auth_token)
+
+    def require_api_key(self) -> str:
+        """Fail at client construction, not at import time.
+
+        Importing the package must work without secrets (tests, CI, docs
+        builds); only an actual API client needs the key.
+        """
+        if not self.api_key:
+            raise RuntimeError(
+                "SARVAM_API_KEY is not set. Copy .env.example to .env and set it, "
+                "or pass a pre-built client (tests do this)."
+            )
+        return self.api_key
 
 
 settings = Settings()

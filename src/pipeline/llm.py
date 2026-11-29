@@ -55,7 +55,7 @@ class LLMEngine:
 
     def __init__(self, client: AsyncOpenAI | None = None) -> None:
         self._client = client or AsyncOpenAI(
-            api_key=settings.api_key,
+            api_key=settings.require_api_key(),
             base_url=SARVAM_BASE_URL,
             timeout=settings.request_timeout_seconds,
             max_retries=0,

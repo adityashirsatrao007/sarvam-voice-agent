@@ -59,8 +59,14 @@ python scripts/run_evals.py
 ## Running Tests
 
 ```bash
-pytest tests/ -v
+python -m pip install -e ".[dev]"
+python -m pytest -q      # 15 tests, no API key needed (clients are mocked)
+python -m ruff check .
 ```
+
+CI runs the same commands on Linux and Windows. Importing the package does not
+require `SARVAM_API_KEY`: the key is checked when an API client is built, so
+tests and docs builds work without secrets.
 
 ## Docker
 
@@ -110,3 +116,7 @@ docker compose up --build
 - FastAPI async server design
 - Docker containerization
 - Conversation memory with sliding window
+
+## License
+
+MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Aditya Shirsatrao.

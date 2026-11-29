@@ -12,7 +12,7 @@ logger = structlog.get_logger(__name__)
 class TextToSpeech:
 
     def __init__(self, client: SarvamAI | None = None) -> None:
-        self._client = client or SarvamAI(api_subscription_key=settings.api_key)
+        self._client = client or SarvamAI(api_subscription_key=settings.require_api_key())
         self._model = settings.tts_model
         self._default_speaker = settings.tts_speaker
 
